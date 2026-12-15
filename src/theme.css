@@ -256,13 +256,13 @@
 }
 
 .clipped-corner-bar-top-left {
-  top: 2.25px;
+  top: 3.25px;
   left: -2.657px;
 }
 
 .clipped-corner-bar-bottom-right {
   right: -2.657px;
-  bottom: 2.25px;
+  bottom: 3.25px;
 }
 
 [style*="border:"][style*="clip-path"][style*="var(--clip-xs)"]:not([data-slot="dialog-content"]):not([data-slot="alert-dialog-content"]),
@@ -273,48 +273,74 @@
   position: relative;
 }
 
-[style*="border:"][style*="clip-path"][style*="var(--clip-xs)"]::before,
-[style*="border:"][style*="clip-path"][style*="var(--clip-xs)"]::after,
-[style*="border:"][style*="clip-path"][style*="var(--clip-sm)"]::before,
-[style*="border:"][style*="clip-path"][style*="var(--clip-sm)"]::after,
-[style*="border:"][style*="clip-path"][style*="var(--clip-md)"]::before,
-[style*="border:"][style*="clip-path"][style*="var(--clip-md)"]::after,
-[style*="border:"][style*="clip-path"][style*="var(--clip-lg)"]::before,
-[style*="border:"][style*="clip-path"][style*="var(--clip-lg)"]::after,
-[style*="border:"][style*="clip-path"][style*="var(--clip-xl)"]::before,
-[style*="border:"][style*="clip-path"][style*="var(--clip-xl)"]::after {
+:where(.clip-xs, .clip-sm, .clip-md, .terminal-card,
+  [style*="border:"][style*="clip-path"][style*="var(--clip-xs)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-sm)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-md)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-lg)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-xl)"])::before,
+:where(.clip-xs, .clip-sm, .clip-md, .terminal-card,
+  [style*="border:"][style*="clip-path"][style*="var(--clip-xs)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-sm)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-md)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-lg)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-xl)"])::after {
   content: "";
   position: absolute;
   z-index: 30;
-  height: 1.5px;
+  inset: auto;
+  box-sizing: border-box;
+  width: var(--corner-size);
+  height: var(--corner-size);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   pointer-events: none;
-  background: var(--surface-border);
-  transform: rotate(-45deg);
-  transform-origin: center;
+  background: none;
+  transform: none;
+  -webkit-mask: none;
+  mask: none;
 }
 
-[style*="border:"][style*="clip-path"][style*="var(--clip-xs)"]::before,
-[style*="border:"][style*="clip-path"][style*="var(--clip-xs)"]::after { width: 5.657px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-sm)"]::before,
-[style*="border:"][style*="clip-path"][style*="var(--clip-sm)"]::after { width: 8.485px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-md)"]::before,
-[style*="border:"][style*="clip-path"][style*="var(--clip-md)"]::after { width: 11.314px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-lg)"]::before,
-[style*="border:"][style*="clip-path"][style*="var(--clip-lg)"]::after { width: 14.142px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-xl)"]::before,
-[style*="border:"][style*="clip-path"][style*="var(--clip-xl)"]::after { width: 16.971px; }
+:where(.clip-xs, .clip-sm, .clip-md, .terminal-card,
+  [style*="border:"][style*="clip-path"][style*="var(--clip-xs)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-sm)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-md)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-lg)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-xl)"])::before {
+  top: -1px;
+  left: -1px;
+  border-top: var(--corner-size) solid;
+  border-top-color: inherit;
+  clip-path: polygon(0 100%, 100% 0, 100% 1.414px, 1.414px 100%);
+}
 
-[style*="border:"][style*="clip-path"][style*="var(--clip-xs)"]::before { top: 0.25px; left: -1.828px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-sm)"]::before { top: 1.25px; left: -2.243px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-md)"]::before { top: 2.25px; left: -2.657px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-lg)"]::before { top: 3.25px; left: -3.071px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-xl)"]::before { top: 4.25px; left: -3.485px; }
+:where(.clip-xs, .clip-sm, .clip-md, .terminal-card,
+  [style*="border:"][style*="clip-path"][style*="var(--clip-xs)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-sm)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-md)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-lg)"],
+  [style*="border:"][style*="clip-path"][style*="var(--clip-xl)"])::after {
+  right: -1px;
+  bottom: -1px;
+  border-bottom: var(--corner-size) solid;
+  border-bottom-color: inherit;
+  clip-path: polygon(0 100%, 100% 0, calc(100% - 1.414px) 0, 0 calc(100% - 1.414px));
+}
 
-[style*="border:"][style*="clip-path"][style*="var(--clip-xs)"]::after { right: -1.828px; bottom: 0.25px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-sm)"]::after { right: -2.243px; bottom: 1.25px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-md)"]::after { right: -2.657px; bottom: 2.25px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-lg)"]::after { right: -3.071px; bottom: 3.25px; }
-[style*="border:"][style*="clip-path"][style*="var(--clip-xl)"]::after { right: -3.485px; bottom: 4.25px; }
+:where(.clip-xs)::before, :where(.clip-xs)::after { --corner-size: 4px; }
+:where(.clip-sm)::before, :where(.clip-sm)::after { --corner-size: 6px; }
+:where(.clip-md, .terminal-card)::before, :where(.clip-md, .terminal-card)::after { --corner-size: 8px; }
+:where([style*="border:"][style*="clip-path"][style*="var(--clip-xs)"])::before,
+:where([style*="border:"][style*="clip-path"][style*="var(--clip-xs)"])::after { --corner-size: 4px; }
+:where([style*="border:"][style*="clip-path"][style*="var(--clip-sm)"])::before,
+:where([style*="border:"][style*="clip-path"][style*="var(--clip-sm)"])::after { --corner-size: 6px; }
+:where([style*="border:"][style*="clip-path"][style*="var(--clip-md)"])::before,
+:where([style*="border:"][style*="clip-path"][style*="var(--clip-md)"])::after { --corner-size: 8px; }
+:where([style*="border:"][style*="clip-path"][style*="var(--clip-lg)"])::before,
+:where([style*="border:"][style*="clip-path"][style*="var(--clip-lg)"])::after { --corner-size: 10px; }
+:where([style*="border:"][style*="clip-path"][style*="var(--clip-xl)"])::before,
+:where([style*="border:"][style*="clip-path"][style*="var(--clip-xl)"])::after { --corner-size: 12px; }
 
 /* ===========================
    Tailwind Theme Mapping
@@ -504,7 +530,7 @@
 
 /* Smooth card hover animations */
 .tier-card-hover {
-  @apply transition-all duration-200 ease-out;
+  @apply transition-[transform,box-shadow,border-color] duration-200 ease-out;
 }
 
 .tier-card-hover:hover {
@@ -653,24 +679,26 @@ kbd {
   position: relative;
   clip-path: var(--clip-btn);
 }
+/* Draw the diagonal within the clipped border box, joining its straight edges. */
 [data-slot="button"]::before {
   content: "";
   position: absolute;
   z-index: 30;
-  top: 1.5px;
-  left: -2.243px;
-  width: 8.485px;
-  height: 1px;
+  top: -1px;
+  left: -1px;
+  width: 6px;
+  height: 6px;
   pointer-events: none;
-  background: var(--control-corner-color, var(--border));
-  transform: rotate(-45deg);
-  transform-origin: center;
+  box-sizing: border-box;
+  border-top: 6px solid;
+  border-top-color: inherit;
+  clip-path: polygon(0 100%, 100% 0, 100% 1.414px, 1.414px 100%);
 }
 [data-slot="badge"]::after {
   content: "";
   position: absolute;
   z-index: 30;
-  top: 0.25px;
+  top: 1.25px;
   right: -1.828px;
   width: 5.657px;
   height: 1.5px;
@@ -694,42 +722,6 @@ kbd {
 .clip-xs { clip-path: var(--clip-xs); }
 .clip-sm { clip-path: var(--clip-sm); }
 .clip-md { clip-path: var(--clip-md); }
-.clip-xs::before,
-.clip-xs::after,
-.clip-sm::before,
-.clip-sm::after,
-.clip-md::before,
-.clip-md::after {
-  content: '';
-  position: absolute;
-  z-index: 30;
-  height: 1.5px;
-  pointer-events: none;
-  background: var(--control-corner-color, var(--border));
-  transform: rotate(-45deg);
-  transform-origin: center;
-}
-.clip-xs::before { width: 5.657px; top: 0.25px; left: -1.828px; }
-.clip-xs::after { width: 5.657px; right: -1.828px; bottom: 0.25px; }
-.clip-sm::before { width: 8.485px; top: 1.25px; left: -2.243px; }
-.clip-sm::after { width: 8.485px; right: -2.243px; bottom: 1.25px; }
-.clip-md::before { width: 11.314px; top: 2.25px; left: -2.657px; }
-.clip-md::after { width: 11.314px; right: -2.657px; bottom: 2.25px; }
-
-.terminal-card::before,
-.terminal-card::after {
-  content: '';
-  position: absolute;
-  z-index: 30;
-  width: 11.314px;
-  height: 1.5px;
-  pointer-events: none;
-  background: var(--control-corner-color, var(--border));
-  transform: rotate(-45deg);
-  transform-origin: center;
-}
-.terminal-card::before { top: 2.25px; left: -2.657px; }
-.terminal-card::after { right: -2.657px; bottom: 2.25px; }
 [data-slot="badge"] {
   position: relative;
   clip-path: var(--clip-badge);
@@ -744,6 +736,7 @@ kbd {
 }
 [data-slot="select-trigger"] { border-color: var(--comp-input-border); }
 [data-slot="select-content"] {
+  z-index: 60;
   clip-path: var(--clip-sm);
   background: var(--comp-panel-bg);
   border-color: var(--comp-panel-border);
@@ -837,4 +830,19 @@ kbd {
 [data-slot="progress"] [data-slot="progress-indicator"] {
   box-shadow: 0 0 8px var(--progress-fill, var(--primary)),
               0 0 2px var(--progress-fill, var(--primary));
+}
+
+/* Touch sizing also applies to portaled controls outside an editor shell. */
+@media (max-width: 767px), (pointer: coarse) {
+  [data-slot="button"],
+  [data-slot="input"],
+  [data-slot="select-trigger"],
+  [data-slot="select-item"],
+  [data-slot="dropdown-menu-item"],
+  [data-slot="tabs-trigger"] { min-height: 44px; }
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="select-trigger"] { font-size: 16px; }
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"] { scroll-padding-block: 16px; }
 }

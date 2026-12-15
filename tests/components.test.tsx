@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { TabButton } from "../src/components/ui/TabButton"
 import { TerminalCornerBrackets } from "../src/components/ui/TerminalCornerBrackets"
 import { TerminalPanel } from "../src/components/ui/TerminalPanel"
+import { SelectInput } from "../src/components/ui/SelectInput"
 import { TextInput } from "../src/components/ui/TextInput"
 import {
   Tabs,
@@ -32,6 +33,27 @@ describe("shared UI component semantics", () => {
     expect(descriptionId).toBeTruthy()
     expect(markup).toContain(`id="${descriptionId}"`)
     expect(markup).toContain("Enter a valid email address")
+  })
+
+  it("generates SelectInput label and hint associations when no id is supplied", () => {
+    const markup = renderToStaticMarkup(
+      <SelectInput
+        label="Editor mode"
+        hint="Choose which editor opens by default."
+        options={[{ value: "ct", label: "Creature Tiers" }]}
+      />
+    )
+    const labelId = markup.match(/<label id="([^"]+)"/)?.[1]
+    const trigger = markup.match(/<button\b[^>]*aria-labelledby="[^"]+"[^>]*>/)?.[0]
+    const controlId = trigger?.match(/id="([^"]+)"/)?.[1]
+    const hintId = markup.match(/<span id="([^"]+)" class="text-xs text-muted-foreground">Choose which editor/)?.[1]
+
+    expect(controlId).toBeTruthy()
+    expect(labelId).toBe(`${controlId}-label`)
+    expect(hintId).toBe(`${controlId}-hint`)
+    expect(markup).toContain(`for="${controlId}"`)
+    expect(markup).toContain(`aria-labelledby="${labelId}"`)
+    expect(markup).toContain(`aria-describedby="${hintId}"`)
   })
 
   it("keeps toggle-style tab buttons as native pressed buttons", () => {

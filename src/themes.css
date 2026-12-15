@@ -174,6 +174,7 @@
   --terminal-color-accent-secondary: #7dd3fc;
   --terminal-color-success: #5eead4;
   --terminal-color-warning: #facc15;
+  --terminal-color-warning-foreground: #171006;
   --terminal-color-danger: #fb7185;
   --terminal-color-info: #67e8f9;
   --terminal-color-tier-low: #78a6ba;
@@ -198,6 +199,7 @@
   --terminal-color-accent-secondary: #a3e635;
   --terminal-color-success: #4ade80;
   --terminal-color-warning: #facc15;
+  --terminal-color-warning-foreground: #171006;
   --terminal-color-danger: #fb7185;
   --terminal-color-info: #5eead4;
   --terminal-color-tier-low: #88ae78;
@@ -222,6 +224,7 @@
   --terminal-color-accent-secondary: #fbbf24;
   --terminal-color-success: #86efac;
   --terminal-color-warning: #facc15;
+  --terminal-color-warning-foreground: #171006;
   --terminal-color-danger: #fb7185;
   --terminal-color-info: #fdba74;
   --terminal-color-tier-low: #b98264;
@@ -246,6 +249,7 @@
   --terminal-color-accent-secondary: #64748b;
   --terminal-color-success: #86efac;
   --terminal-color-warning: #fbbf24;
+  --terminal-color-warning-foreground: #171006;
   --terminal-color-danger: #f87171;
   --terminal-color-info: #7dd3fc;
   --terminal-color-tier-low: #8d9da9;
@@ -270,6 +274,7 @@
   --terminal-color-accent-secondary: #a855f7;
   --terminal-color-success: #86efac;
   --terminal-color-warning: #facc15;
+  --terminal-color-warning-foreground: #171006;
   --terminal-color-danger: #fb7185;
   --terminal-color-info: #67e8f9;
   --terminal-color-tier-low: #b880c7;

@@ -92,33 +92,33 @@ export function ColorPicker({ color, onChange, label = "Color" }: ColorPickerPro
 
     // Create hue gradient background
     const hueColor = hsvToRgb(hsv.h, 100, 100);
-    
+
     // Create saturation gradient (left to right)
     const satGradient = ctx.createLinearGradient(0, 0, width, 0);
     satGradient.addColorStop(0, 'white');
     satGradient.addColorStop(1, `rgb(${hueColor.r}, ${hueColor.g}, ${hueColor.b})`);
-    
+
     ctx.fillStyle = satGradient;
     ctx.fillRect(0, 0, width, height);
-    
+
     // Create value gradient (top to bottom)
     const valGradient = ctx.createLinearGradient(0, 0, 0, height);
     valGradient.addColorStop(0, 'rgba(0, 0, 0, 0)');
     valGradient.addColorStop(1, 'rgba(0, 0, 0, 1)');
-    
+
     ctx.fillStyle = valGradient;
     ctx.fillRect(0, 0, width, height);
 
     // Draw current position indicator
     const x = (hsv.s / 100) * width;
     const y = ((100 - hsv.v) / 100) * height;
-    
+
     ctx.strokeStyle = 'white';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(x, y, 6, 0, 2 * Math.PI);
     ctx.stroke();
-    
+
     ctx.strokeStyle = 'black';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -154,14 +154,14 @@ export function ColorPicker({ color, onChange, label = "Color" }: ColorPickerPro
 
     // Draw hue position indicator
     const x = (hsv.h / 360) * width;
-    
+
     ctx.strokeStyle = 'white';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(x, 0);
     ctx.lineTo(x, height);
     ctx.stroke();
-    
+
     ctx.strokeStyle = 'black';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -178,7 +178,7 @@ export function ColorPicker({ color, onChange, label = "Color" }: ColorPickerPro
         drawMainCanvas();
         drawHueCanvas();
       }, 50);
-      
+
       return () => clearTimeout(timer);
     }
   }, [isOpen, hsv]);
@@ -285,7 +285,7 @@ export function ColorPicker({ color, onChange, label = "Color" }: ColorPickerPro
                 Alpha: {Math.round((color.a / 255) * 100)}%
               </div>
             </div>
-            <Palette size={16} className="text-gray-400 dark:text-gray-300 group-hover:dark:[filter:drop-shadow(0_0_4px_rgba(255,255,255,0.6))] transition-all duration-200" />
+            <Palette size={16} className="text-gray-400 dark:text-gray-300 group-hover:dark:[filter:drop-shadow(0_0_4px_rgba(255,255,255,0.6))] transition-[filter,opacity] duration-160" />
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-[450px] p-4 bg-[#0f1419] border border-gray-800 shadow-2xl text-white" align="start">
@@ -309,7 +309,7 @@ export function ColorPicker({ color, onChange, label = "Color" }: ColorPickerPro
                 onMouseUp={() => setIsDragging(false)}
                 onMouseLeave={() => setIsDragging(false)}
               />
-              
+
               {/* Hue slider */}
               <canvas
                 ref={hueCanvasRef}
@@ -317,13 +317,13 @@ export function ColorPicker({ color, onChange, label = "Color" }: ColorPickerPro
                 height={24}
                 className="w-full h-6 border border-gray-700 rounded cursor-pointer"
                 style={{
-                  background: `linear-gradient(to right, 
-                    hsl(0, 100%, 50%), 
-                    hsl(60, 100%, 50%), 
-                    hsl(120, 100%, 50%), 
-                    hsl(180, 100%, 50%), 
-                    hsl(240, 100%, 50%), 
-                    hsl(300, 100%, 50%), 
+                  background: `linear-gradient(to right,
+                    hsl(0, 100%, 50%),
+                    hsl(60, 100%, 50%),
+                    hsl(120, 100%, 50%),
+                    hsl(180, 100%, 50%),
+                    hsl(240, 100%, 50%),
+                    hsl(300, 100%, 50%),
                     hsl(360, 100%, 50%))`
                 }}
                 onClick={handleHueClick}
@@ -342,13 +342,13 @@ export function ColorPicker({ color, onChange, label = "Color" }: ColorPickerPro
               <Label className="text-xs text-white">Alpha</Label>
               <div className="relative">
                 {/* Checkerboard background */}
-                <div 
+                <div
                   className="absolute inset-0 rounded-md"
                   style={{
                     background: `
                       repeating-conic-gradient(#ccc 0% 25%, transparent 0% 50%) 50% / 8px 8px,
-                      linear-gradient(to right, 
-                        rgba(${color.r}, ${color.g}, ${color.b}, 0) 0%, 
+                      linear-gradient(to right,
+                        rgba(${color.r}, ${color.g}, ${color.b}, 0) 0%,
                         rgba(${color.r}, ${color.g}, ${color.b}, 1) 100%)`
                   }}
                 />

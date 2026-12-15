@@ -1,4 +1,4 @@
-import { ReactNode } from "react"
+import { ReactNode, useId } from "react"
 
 import { cn } from "../../utils"
 import {
@@ -42,17 +42,20 @@ function SelectInput({
   containerClassName,
   triggerClassName,
 }: SelectInputProps) {
-  const labelId = id ? `${id}-label` : undefined
+  const generatedId = useId().replace(/:/g, "")
+  const controlId = id ?? `terminal-select-${generatedId}`
+  const labelId = label ? `${controlId}-label` : undefined
+  const hintId = hint ? `${controlId}-hint` : undefined
 
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", containerClassName)}>
       {label && (
-        <span id={labelId} className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+        <label id={labelId} htmlFor={controlId} className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
           {label}
-        </span>
+        </label>
       )}
       <Select value={value} defaultValue={defaultValue} onValueChange={onValueChange} disabled={disabled}>
-        <SelectTrigger id={id} className={cn("w-full", triggerClassName)} aria-labelledby={labelId}>
+        <SelectTrigger id={controlId} className={cn("w-full", triggerClassName)} aria-labelledby={labelId} aria-describedby={hintId}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
@@ -63,7 +66,7 @@ function SelectInput({
           ))}
         </SelectContent>
       </Select>
-      {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
+      {hint && <span id={hintId} className="text-xs text-muted-foreground">{hint}</span>}
     </div>
   )
 }
