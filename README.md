@@ -22,10 +22,10 @@ The package is built with the versions in its development dependencies. Keep pee
 The package is distributed from versioned Git tags:
 
 ```sh
-npm install git+https://github.com/crixus-asa/terminal-ui.git#v0.1.1
+npm install git+https://github.com/crixus-asa/terminal-ui.git#v0.1.2
 ```
 
-In a JavaScript monorepo, the same repository can be pinned as a Git submodule at `packages/terminal-ui` and consumed through the workspace. Keep the submodule commit and dependency version aligned. For a release, update the package version with the intended semantic version, build the package, commit the source and generated output, and create the matching `v<version>` tag. Consumers update their dependency tag or submodule pointer to that release. Registry publishing is not the current release path.
+In a JavaScript monorepo, the same repository can be pinned as a Git submodule at `packages/terminal-ui` and consumed through the workspace. Keep the submodule commit and dependency version aligned. For a release, update the package version with the intended semantic version, build the package, commit the source, and create the matching `v<version>` tag. The `prepare` lifecycle builds `dist/` for Git installs and package archives; keep `dist/` generated and untracked. Consumers update their dependency tag or submodule pointer to that release. Registry publishing is not the current release path.
 
 ## Use
 
