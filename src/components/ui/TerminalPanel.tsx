@@ -6,29 +6,32 @@ import { TerminalCornerBrackets } from "./TerminalCornerBrackets"
 type TerminalPanelProps = ComponentProps<"div"> & {
   eyebrow?: ReactNode
   title?: ReactNode
+  titleAs?: "h1" | "h2" | "h3" | "h4"
   actions?: ReactNode
 }
 
 function TerminalPanel({
   eyebrow,
   title,
+  titleAs = "h2",
   actions,
   className,
   style,
   children,
   ...props
 }: TerminalPanelProps) {
+  const Title = titleAs
   const panelStyle: CSSProperties = {
     border: "1px solid var(--comp-panel-border)",
     background: "var(--comp-panel-bg)",
     fontFamily: "var(--comp-panel-font)",
-    clipPath: "var(--clip-xl)",
     ...style,
   }
 
   return (
     <div
       data-slot="terminal-panel"
+      data-terminal-chamfer="xl"
       className={cn(
         "relative flex flex-col gap-[var(--terminal-section-gap)] p-[var(--terminal-panel-padding)]",
         className
@@ -46,9 +49,9 @@ function TerminalPanel({
               </span>
             )}
             {title && (
-              <h3 className="text-[length:var(--terminal-font-size-body)] leading-[var(--terminal-line-height-tight)] font-semibold text-foreground">
+              <Title className="text-[length:var(--terminal-font-size-body)] leading-[var(--terminal-line-height-tight)] font-semibold text-foreground">
                 {title}
-              </h3>
+              </Title>
             )}
           </div>
           {actions && (
