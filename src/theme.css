@@ -101,8 +101,8 @@
   --terminal-color-surface-1: #0f172a;
   --terminal-color-surface-2: #131d34;
   --terminal-color-surface-3: #1c2844;
-  --terminal-color-border: rgba(148, 163, 184, 0.18);
-  --terminal-color-border-strong: rgba(255, 255, 255, 0.35);
+  --terminal-color-border: color-mix(in srgb, var(--luma-neon-primary, #4c8cfa) 28%, transparent);
+  --terminal-color-border-strong: color-mix(in srgb, var(--luma-neon-primary, #4c8cfa) 42%, transparent);
   --terminal-color-text: #f8fafc;
   --terminal-color-text-muted: #b4c2d4;
   --terminal-color-text-subtle: #94a3b8;
@@ -169,13 +169,13 @@
   --comp-btn-primary-border: color-mix(in srgb, var(--terminal-color-accent) 50%, transparent);
   --comp-btn-primary-text: var(--terminal-color-accent);
   --comp-btn-primary-hover-bg: color-mix(in srgb, var(--terminal-color-accent) 28%, transparent);
-  --comp-btn-ghost-border: var(--terminal-color-border-strong);
+  --comp-btn-ghost-border: var(--comp-panel-border);
   --comp-btn-ghost-text: var(--terminal-color-text-subtle);
   --comp-badge-primary-bg: color-mix(in srgb, var(--terminal-color-accent) 12%, transparent);
   --comp-badge-primary-border: color-mix(in srgb, var(--terminal-color-accent) 40%, transparent);
   --comp-badge-primary-text: var(--terminal-color-accent);
   --comp-input-bg: color-mix(in srgb, var(--terminal-color-surface-1) 80%, transparent);
-  --comp-input-border: var(--terminal-color-border-strong);
+  --comp-input-border: var(--comp-panel-border);
   --comp-input-border-focus: var(--terminal-color-focus);
   --comp-input-text: var(--terminal-color-text);
 
@@ -276,12 +276,57 @@
 .clip-sm:not(.fixed),
 .clip-md:not(.fixed),
 .clip-lg:not(.fixed),
-.clip-xl:not(.fixed) {
+.clip-xl:not(.fixed),
+.clip-angled-xs:not(.fixed),
+.clip-angled-sm:not(.fixed),
+.clip-angled-md:not(.fixed),
+.clip-angled-lg:not(.fixed),
+.clip-angled-xl:not(.fixed),
+.clip-angled-2xl:not(.fixed),
+.panel-accent-blue:not(.fixed),
+.panel-accent-green:not(.fixed),
+.panel-accent-purple:not(.fixed),
+.panel-accent-yellow:not(.fixed),
+.panel-accent-red:not(.fixed),
+.panel-accent-slate:not(.fixed),
+[style*="clip-path"][style*="--clip-inset-xs"],
+[style*="clip-path"][style*="--clip-inset-sm"],
+[style*="clip-path"][style*="--clip-inset-md"],
+[style*="clip-path"][style*="--clip-inset-lg"],
+[style*="clip-path"][style*="--clip-inset-xl"],
+[style*="clip-path"][style*="--clip-inset-2xl"],
+[style*="clip-path"][style*="--clip-xs"],
+[style*="clip-path"][style*="--clip-sm"],
+[style*="clip-path"][style*="--clip-md"],
+[style*="clip-path"][style*="--clip-lg"],
+[style*="clip-path"][style*="--clip-xl"] {
   position: relative;
 }
 
-:where([data-terminal-chamfer], .terminal-card, .clip-xs, .clip-sm, .clip-md, .clip-lg, .clip-xl)::before,
-:where([data-terminal-chamfer], .terminal-card, .clip-xs, .clip-sm, .clip-md, .clip-lg, .clip-xl)::after {
+:where(
+  [data-terminal-chamfer], .terminal-card,
+  .clip-xs, .clip-sm, .clip-md, .clip-lg, .clip-xl,
+  .clip-angled-xs, .clip-angled-sm, .clip-angled-md, .clip-angled-lg, .clip-angled-xl, .clip-angled-2xl,
+  .panel-accent-blue, .panel-accent-green, .panel-accent-purple, .panel-accent-yellow, .panel-accent-red, .panel-accent-slate,
+  [style*="clip-path"][style*="--clip-inset-xs"], [style*="clip-path"][style*="--clip-inset-sm"],
+  [style*="clip-path"][style*="--clip-inset-md"], [style*="clip-path"][style*="--clip-inset-lg"],
+  [style*="clip-path"][style*="--clip-inset-xl"], [style*="clip-path"][style*="--clip-inset-2xl"],
+  [style*="clip-path"][style*="--clip-xs"], [style*="clip-path"][style*="--clip-sm"],
+  [style*="clip-path"][style*="--clip-md"], [style*="clip-path"][style*="--clip-lg"],
+  [style*="clip-path"][style*="--clip-xl"]
+)::before,
+:where(
+  [data-terminal-chamfer], .terminal-card,
+  .clip-xs, .clip-sm, .clip-md, .clip-lg, .clip-xl,
+  .clip-angled-xs, .clip-angled-sm, .clip-angled-md, .clip-angled-lg, .clip-angled-xl, .clip-angled-2xl,
+  .panel-accent-blue, .panel-accent-green, .panel-accent-purple, .panel-accent-yellow, .panel-accent-red, .panel-accent-slate,
+  [style*="clip-path"][style*="--clip-inset-xs"], [style*="clip-path"][style*="--clip-inset-sm"],
+  [style*="clip-path"][style*="--clip-inset-md"], [style*="clip-path"][style*="--clip-inset-lg"],
+  [style*="clip-path"][style*="--clip-inset-xl"], [style*="clip-path"][style*="--clip-inset-2xl"],
+  [style*="clip-path"][style*="--clip-xs"], [style*="clip-path"][style*="--clip-sm"],
+  [style*="clip-path"][style*="--clip-md"], [style*="clip-path"][style*="--clip-lg"],
+  [style*="clip-path"][style*="--clip-xl"]
+)::after {
   content: "";
   position: absolute;
   z-index: 30;
@@ -289,7 +334,7 @@
   height: calc(var(--terminal-chamfer-size) + 1.414px);
   box-sizing: border-box;
   border-top: calc(var(--terminal-chamfer-size) + 1.414px) solid;
-  border-top-color: inherit;
+  border-top-color: var(--terminal-corner-color, var(--comp-panel-corner, var(--comp-panel-border)));
   clip-path: polygon(
     0 var(--terminal-chamfer-size),
     var(--terminal-chamfer-size) 0,
@@ -299,12 +344,53 @@
   pointer-events: none;
 }
 
-:where([data-terminal-chamfer], .terminal-card, .clip-xs, .clip-sm, .clip-md, .clip-lg, .clip-xl)::before {
+:where(
+  [data-terminal-chamfer], .terminal-card,
+  .clip-xs, .clip-sm, .clip-md, .clip-lg, .clip-xl,
+  .clip-angled-xs, .clip-angled-sm, .clip-angled-md, .clip-angled-lg, .clip-angled-xl, .clip-angled-2xl,
+  .panel-accent-blue, .panel-accent-green, .panel-accent-purple, .panel-accent-yellow, .panel-accent-red, .panel-accent-slate,
+  [style*="clip-path"][style*="--clip-inset-xs"], [style*="clip-path"][style*="--clip-inset-sm"],
+  [style*="clip-path"][style*="--clip-inset-md"], [style*="clip-path"][style*="--clip-inset-lg"],
+  [style*="clip-path"][style*="--clip-inset-xl"], [style*="clip-path"][style*="--clip-inset-2xl"],
+  [style*="clip-path"][style*="--clip-xs"], [style*="clip-path"][style*="--clip-sm"],
+  [style*="clip-path"][style*="--clip-md"], [style*="clip-path"][style*="--clip-lg"],
+  [style*="clip-path"][style*="--clip-xl"]
+)::before {
   top: -1px;
   left: -1px;
 }
 
-:where([data-terminal-chamfer], .terminal-card, .clip-xs, .clip-sm, .clip-md, .clip-lg, .clip-xl)::after {
+:where(.clip-angled-xs, [style*="clip-path"][style*="--clip-inset-xs"], [style*="clip-path"][style*="--clip-xs"]) {
+  --terminal-chamfer-size: 4px;
+}
+:where(.clip-angled-sm, [style*="clip-path"][style*="--clip-inset-sm"], [style*="clip-path"][style*="--clip-sm"]) {
+  --terminal-chamfer-size: 6px;
+}
+:where(.clip-angled-md, [style*="clip-path"][style*="--clip-inset-md"], [style*="clip-path"][style*="--clip-md"]) {
+  --terminal-chamfer-size: 8px;
+}
+:where(.clip-angled-lg, .panel-accent-blue, .panel-accent-green, .panel-accent-purple, .panel-accent-yellow, .panel-accent-red, .panel-accent-slate, [style*="clip-path"][style*="--clip-inset-lg"], [style*="clip-path"][style*="--clip-lg"]) {
+  --terminal-chamfer-size: 10px;
+}
+:where(.clip-angled-xl, [style*="clip-path"][style*="--clip-inset-xl"], [style*="clip-path"][style*="--clip-xl"]) {
+  --terminal-chamfer-size: 12px;
+}
+:where(.clip-angled-2xl, [style*="clip-path"][style*="--clip-inset-2xl"]) {
+  --terminal-chamfer-size: 18px;
+}
+
+:where(
+  [data-terminal-chamfer], .terminal-card,
+  .clip-xs, .clip-sm, .clip-md, .clip-lg, .clip-xl,
+  .clip-angled-xs, .clip-angled-sm, .clip-angled-md, .clip-angled-lg, .clip-angled-xl, .clip-angled-2xl,
+  .panel-accent-blue, .panel-accent-green, .panel-accent-purple, .panel-accent-yellow, .panel-accent-red, .panel-accent-slate,
+  [style*="clip-path"][style*="--clip-inset-xs"], [style*="clip-path"][style*="--clip-inset-sm"],
+  [style*="clip-path"][style*="--clip-inset-md"], [style*="clip-path"][style*="--clip-inset-lg"],
+  [style*="clip-path"][style*="--clip-inset-xl"], [style*="clip-path"][style*="--clip-inset-2xl"],
+  [style*="clip-path"][style*="--clip-xs"], [style*="clip-path"][style*="--clip-sm"],
+  [style*="clip-path"][style*="--clip-md"], [style*="clip-path"][style*="--clip-lg"],
+  [style*="clip-path"][style*="--clip-xl"]
+)::after {
   right: -1px;
   bottom: -1px;
   transform: rotate(180deg);
@@ -382,6 +468,17 @@
 }
 
 [data-terminal-chamfer="badge"]::after {
+  display: none;
+}
+
+/* Consumers may keep a chamfered shape while intentionally removing the
+   full frame (for example, the landing-page statistics band). In that case
+   there is no border for the diagonal repair strokes to join. */
+[data-terminal-chamfer].border-0::before,
+[data-terminal-chamfer].border-0::after,
+[data-terminal-chamfer].border-none::before,
+[data-terminal-chamfer].border-none::after {
+  content: none;
   display: none;
 }
 
@@ -750,15 +847,19 @@ kbd {
   position: relative;
   clip-path: var(--clip-badge);
 }
-[data-slot="input"] {
+[data-slot="input"][data-terminal-chamfer] {
   background: var(--comp-input-bg);
-  border-color: var(--comp-input-border);
+  border-color: var(--comp-input-border) !important;
   color: var(--comp-input-text);
 }
 [data-slot="input"]:focus-visible {
   border-color: var(--comp-input-border-focus);
 }
-[data-slot="select-trigger"] { border-color: var(--comp-input-border); }
+[data-slot="select-trigger"] {
+  border-color: var(--comp-input-border) !important;
+  --terminal-chamfer-size: 4px;
+  clip-path: var(--clip-xs);
+}
 [data-slot="select-content"] {
   z-index: 60;
   clip-path: var(--clip-sm);

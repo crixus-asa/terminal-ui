@@ -22,6 +22,7 @@ function TerminalPanel({
 }: TerminalPanelProps) {
   const Title = titleAs
   const panelStyle: CSSProperties = {
+    ...({ "--terminal-corner-color": "var(--comp-panel-corner)" } as CSSProperties),
     border: "1px solid var(--comp-panel-border)",
     background: "var(--comp-panel-bg)",
     fontFamily: "var(--comp-panel-font)",
