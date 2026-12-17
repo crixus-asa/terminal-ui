@@ -52,7 +52,7 @@ function Button({
       data-slot="button"
       data-variant={variant ?? "default"}
       data-terminal-chamfer="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn("clip-btn", buttonVariants({ variant, size, className }))}
       {...props}
     />
   )

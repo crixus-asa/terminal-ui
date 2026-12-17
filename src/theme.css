@@ -401,6 +401,12 @@
   clip-path: var(--clip-xs);
 }
 
+/* Keep shared primitives visually stable when a consuming app's Tailwind
+   build does not emit arbitrary utility classes from this package. */
+[data-slot="card"] {
+  border-color: var(--comp-panel-border) !important;
+}
+
 [data-terminal-chamfer="2xs"] {
   --terminal-chamfer-size: 2px;
   clip-path: var(--clip-2xs);
